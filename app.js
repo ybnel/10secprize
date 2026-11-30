@@ -305,8 +305,8 @@
       prizeName.textContent = 'Diskon Rp 1.000.000';
       playJackpotSound();
       launchConfetti();
-    } else if ((totalCs >= 951 && totalCs <= 999) || (totalCs >= 1001 && totalCs <= 1010)) {
-      // 09.51 - 09.99 atau 10.01 - 10.10 -> Diskon 700rb
+    } else if ((totalCs >= 997 && totalCs <= 999) || (totalCs >= 1001 && totalCs <= 1003)) {
+      // 09.97 - 09.99 atau 10.01 - 10.03 -> Diskon 700rb
       resultCard.classList.add('tier-near');
       ledDisplay.classList.add('is-near');
       resultBadge.textContent = 'SUPER DEKAT!';
@@ -315,8 +315,8 @@
       prizeLabel.textContent = 'HADIAH DISKON';
       prizeName.textContent = 'Diskon Rp 700.000';
       playNearSound();
-    } else if ((totalCs >= 900 && totalCs <= 950) || (totalCs >= 1011 && totalCs <= 1030)) {
-      // 09.00 - 09.50 atau 10.11 - 10.30 -> Diskon 500rb
+    } else if ((totalCs >= 994 && totalCs <= 996) || (totalCs >= 1004 && totalCs <= 1006)) {
+      // 09.94 - 09.96 atau 10.04 - 10.06 -> Diskon 500rb
       resultCard.classList.add('tier-near');
       ledDisplay.classList.add('is-near');
       resultBadge.textContent = 'MANTAP!';
@@ -326,7 +326,7 @@
       prizeName.textContent = 'Diskon Rp 500.000';
       playNearSound();
     } else if (totalCs >= 1) {
-      // Sisanya (0.01 - 08.99 dan 10.31+) -> Exclusive English 1 Merchandise
+      // Sisanya (0.01 - 09.93 dan 10.07+) -> Exclusive English 1 Merchandise
       resultCard.classList.add('tier-merch');
       ledDisplay.classList.add('is-merch');
       resultBadge.textContent = 'DAPAT MERCHANDISE!';

@@ -264,6 +264,9 @@
   function stopGame() {
     if (gameState !== 'running') return;
     const stopMs = performance.now();
+    // Prevent accidental bounce-tap immediately after pressing START
+    if (stopMs - startTimeMs < 250) return;
+
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
@@ -369,7 +372,12 @@
     }
   });
 
-  btnPlayAgain.addEventListener('click', resetToIdle);
+  btnPlayAgain.addEventListener('click', (e) => {
+    e.preventDefault();
+    // Prevent ghost click / accidental double-tap right after pressing STOP!
+    if (performance.now() - resultOpenedAt < 700) return;
+    resetToIdle();
+  });
 
   // Keyboard support (Spacebar / Enter)
   window.addEventListener('keydown', (e) => {
@@ -383,7 +391,7 @@
         arcadeBtn.classList.add('is-pressed');
         stopGame();
       } else if (gameState === 'result') {
-        if (performance.now() - resultOpenedAt > 450) {
+        if (performance.now() - resultOpenedAt > 700) {
           resetToIdle();
         }
       }
